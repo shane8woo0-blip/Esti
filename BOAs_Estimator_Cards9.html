@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>BOAs Dump & Haul — Estimator Cards</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  
+  :root {
+    --navy: #0d1f3c;
+    --navy2: #1a3560;
+    --blue: #1e5fa8;
+    --blue2: #2a78d6;
+    --gold: #f0a500;
+    --gold2: #ffc73a;
+    --white: #ffffff;
+    --off: #f4f6fa;
+    --gray: #e8edf5;
+    --ink: #0b1220;
+    --ink2: #3d4f6e;
+    --ink3: #7a8ba8;
+    --green: #0ca30c;
+    --green-bg: #eaf6ea;
+    --red: #d03b3b;
+    --red-bg: #fdf0f0;
+    --warn: #e08c00;
+    --warn-bg: #fff8e6;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(13,31,60,0.10);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: var(--navy);
+    min-height: 100vh;
+    color: var(--ink);
+  }
+
+  /* TOP NAV */
+  .top-bar {
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px 0;
+  }
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .brand-text { color: var(--white); }
+  .brand-name { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.2; }
+  .brand-sub { font-size: 10px; color: var(--gold2); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .tab-row {
+    display: flex;
+    gap: 0;
+    padding: 8px 16px 0;
+  }
+  .tab {
+    flex: 1;
+    padding: 8px 4px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    color: rgba(255,255,255,0.45);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    outline: none;
+  }
+  .tab.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* CARD PANELS */
+  .panel { display: none; padding: 14px 14px 80px; }
+  .panel.active { display: block; }
+
+  /* HEADER CARD */
+  .header-card {
+    background: var(--navy2);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .header-card-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .header-card-sub {
+    font-size: 11px;
+    color: var(--gold2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .field-row.single { grid-template-columns: 1fr; }
+  .field-group label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 4px;
+  }
+  .field-group input, .field-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 8px 10px;
+    color: var(--white);
+    font-size: 13px;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  .field-group input::placeholder { color: rgba(255,255,255,0.25); }
+  .field-group input:focus { border-color: var(--gold); }
+
+  /* SECTION */
+  .section {
+    background: var(--white);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .section-head {
+    background: var(--navy);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .section-body { padding: 12px 14px; }
+
+  /* WALK CHECKLIST */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 0.5px solid var(--gray);
+    cursor: pointer;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 2px solid #c8d3e8;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    background: var(--white);
+  }
+  .check-box.checked {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  .check-box.checked::after {
+    content: '';
+    display: block;
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: rotate(-45deg) translateY(-1px);
+  }
+  .check-label {
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.4;
+    flex: 1;
+  }
+  .check-label.checked { color: var(--ink3); text-decoration: line-through; }
+
+  /* UPSELL ITEMS */
+  .upsell-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .upsell-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1.5px solid var(--gray);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--off);
+  }
+  .upsell-item.selected {
+    border-color: var(--navy);
+    background: #e8edf5;
+  }
+  .upsell-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 2px solid #c8d3e8;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .upsell-item.selected .upsell-dot {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  .upsell-name { font-size: 12px; font-weight: 600; color: var(--ink); }
+  .upsell-note { font-size: 10px; color: var(--ink3); margin-top: 1px; }
+
+  /* PRICE LEVELS */
+  .level-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .level-btn {
+    border: 1.5px solid var(--gray);
+    border-radius: 7px;
+    padding: 8px 4px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--off);
+    transition: all 0.15s;
+  }
+  .level-btn.selected {
+    border-color: var(--navy);
+    background: var(--navy);
+  }
+  .level-btn .lvl-name {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+  }
+  .level-btn.selected .lvl-name { color: var(--gold2); }
+  .level-btn .lvl-price {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .level-btn.selected .lvl-price { color: var(--white); }
+
+  /* TRACK SELECTOR */
+  .track-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .track-btn {
+    flex: 1;
+    padding: 8px 6px;
+    text-align: center;
+    border-radius: 7px;
+    border: 1.5px solid var(--gray);
+    background: var(--off);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink2);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .track-btn.selected {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--gold);
+  }
+
+  /* ADDON ITEMS */
+  .addon-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 0.5px solid var(--gray);
+    cursor: pointer;
+  }
+  .addon-item:last-child { border-bottom: none; }
+  .addon-left { display: flex; align-items: center; gap: 10px; }
+  .addon-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 2px solid #c8d3e8;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    background: var(--white);
+  }
+  .addon-check.on { background: var(--green); border-color: var(--green); }
+  .addon-check.on::after {
+    content: '';
+    display: block;
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(-45deg) translateY(-1px);
+  }
+  .addon-name { font-size: 13px; color: var(--ink); font-weight: 500; }
+  .addon-sub { font-size: 11px; color: var(--ink3); }
+  .addon-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink2);
+    white-space: nowrap;
+  }
+  .addon-price.active { color: var(--green); }
+
+  /* LABOR COUNTER */
+  .labor-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--gray);
+  }
+  .labor-row:last-child { border-bottom: none; }
+  .labor-label { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .labor-sub { font-size: 11px; color: var(--ink3); }
+  .counter-row { display: flex; align-items: center; gap: 10px; }
+  .counter-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--navy);
+    background: var(--white);
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .counter-val {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy);
+    min-width: 24px;
+    text-align: center;
+  }
+
+  /* CONFIRM SECTION */
+  .confirm-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 0.5px solid var(--gray);
+  }
+  .confirm-item:last-child { border-bottom: none; }
+  .confirm-label { font-size: 13px; color: var(--ink); font-weight: 500; }
+  .confirm-sub { font-size: 11px; color: var(--ink3); }
+  .toggle-row { display: flex; gap: 6px; }
+  .toggle-btn {
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--gray);
+    background: var(--off);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink3);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .toggle-btn.yes.on { background: var(--green); border-color: var(--green); color: white; }
+  .toggle-btn.no.on { background: var(--red); border-color: var(--red); color: white; }
+
+  /* PAYMENT METHOD */
+  .pay-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .pay-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--gray);
+    background: var(--off);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pay-btn.on { background: var(--navy); border-color: var(--navy); color: var(--gold); }
+
+  /* TOTAL FOOTER */
+  .total-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    border-top: 2px solid var(--gold);
+    padding: 10px 16px 16px;
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .total-left { flex: 1; }
+  .total-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold2);
+    margin-bottom: 2px;
+  }
+  .total-amount {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+  }
+  .total-breakdown {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 2px;
+  }
+  .send-btn {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ALERT BOXES */
+  .alert {
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .alert-warn { background: var(--warn-bg); color: #7a4a00; border-left: 3px solid var(--warn); }
+  .alert-info { background: #e6f1fb; color: #0c447c; border-left: 3px solid var(--blue2); }
+  .alert-stop { background: var(--red-bg); color: var(--red); border-left: 3px solid var(--red); font-weight: 600; }
+  .alert-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+  /* SCRAP NOTE */
+  .scrap-note {
+    background: var(--warn-bg);
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #7a4a00;
+    margin-top: 6px;
+    border-left: 3px solid var(--warn);
+    display: none;
+  }
+  .scrap-note.show { display: block; }
+
+  /* DEPOSIT LINE */
+  .deposit-box {
+    background: var(--navy);
+    border-radius: 7px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+  .deposit-label { font-size: 11px; font-weight: 700; color: var(--gold2); text-transform: uppercase; letter-spacing: 0.07em; }
+  .deposit-val { font-size: 18px; font-weight: 900; color: var(--white); }
+
+  /* SECTION DIVIDER LABEL */
+  .divider-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin: 10px 0 6px;
+    padding-left: 2px;
+  }
+
+  input[type=number] {
+    -moz-appearance: textfield;
+    width: 70px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1.5px solid var(--gray);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--ink);
+    background: var(--off);
+  }
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+  .section-body .field-group label {
+    color: var(--ink3);
+    font-size: 10px;
+  }
+  .section-body .field-group input,
+  .section-body .field-group select {
+    background: var(--off);
+    border: 1.5px solid var(--gray);
+    border-radius: 6px;
+    padding: 8px 10px;
+    color: var(--ink);
+    font-size: 13px;
+  }
+  .section-body .field-group input:focus { border-color: var(--navy); }
+
+  .track-sub { display: none; }
+  .track-sub.show { display: block; }
+
+  @media (max-width: 360px) {
+    .level-grid { grid-template-columns: repeat(2, 1fr); }
+    .upsell-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="brand">
+    <div class="brand-icon">🚛</div>
+    <div class="brand-text">
+      <div class="brand-name">BOAs Dump & Haul</div>
+      <div class="brand-sub">Field Estimator</div>
+    </div>
+  </div>
+  <div class="tab-row">
+    <button class="tab active" onclick="switchTab('junk', this)">🗑 Junk</button>
+    <button class="tab" onclick="switchTab('moving', this)">📦 Moving</button>
+    <button class="tab" onclick="switchTab('demo', this)">🔨 Demo</button>
+  </div>
+</div>
+
+<!-- =================== JUNK PANEL =================== -->
+<div id="panel-junk" class="panel active">
+
+  <div class="header-card">
+    <div class="header-card-title">Junk Removal</div>
+    <div class="header-card-sub">On-Site Estimate Card</div>
+    <div class="field-row">
+      <div class="field-group"><label>Date</label><input type="date" id="j-date"></div>
+      <div class="field-group"><label>Field Captain</label><input type="text" placeholder="Name"></div>
+    </div>
+    <div class="field-row single">
+      <div class="field-group"><label>Customer Name</label><input type="text" placeholder="Full name"></div>
+    </div>
+    <div class="field-row single">
+      <div class="field-group"><label>Address</label><input type="text" placeholder="Service address"></div>
+    </div>
+    <div class="field-row">
+      <div class="field-group"><label>Operator 1</label><input type="text" placeholder="Name"></div>
+      <div class="field-group"><label>Operator 2</label><input type="text" placeholder="Name"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: WALK -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <div class="section-title">Greet & Walk the Job</div>
+    </div>
+    <div class="section-body">
+      <div class="alert alert-info"><span class="alert-icon">ℹ</span>Complete every item before touching pricing. Walk the FULL property.</div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Greeted customer and introduced BOAs</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Walked the full property with customer</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Checked garage, basement, yard, all rooms</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Asked: "Is there anything else you'd like removed today?"</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Looked for missed items customer didn't mention</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Noted upsell opportunities (see Section 2)</div></div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: UPSELLS -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <div class="section-title">Upsell Checklist</div>
+    </div>
+    <div class="section-body">
+      <div class="alert alert-warn"><span class="alert-icon">⚠</span>Check everything present. Each item increases the volume level and the final price.</div>
+      <div class="divider-label">Single Item Pricing — tap all that apply</div>
+      <div class="upsell-grid" id="j-upsells">
+        <div class="upsell-item" data-price="50" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Bed / Boxspring</div><div class="upsell-note">+$50</div></div></div>
+        <div class="upsell-item" data-price="30" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Monitor</div><div class="upsell-note">+$30</div></div></div>
+        <div class="upsell-item" data-price="100" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Desk</div><div class="upsell-note">+$100</div></div></div>
+        <div class="upsell-item" data-price="100" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Dresser</div><div class="upsell-note">+$100</div></div></div>
+        <div class="upsell-item" data-price="100" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Refrigerator</div><div class="upsell-note">+$100</div></div></div>
+        <div class="upsell-item" data-price="150" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Sectional</div><div class="upsell-note">+$150</div></div></div>
+        <div class="upsell-item" data-price="100" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Sofa</div><div class="upsell-note">+$100</div></div></div>
+        <div class="upsell-item" data-price="120" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Stove</div><div class="upsell-note">+$120</div></div></div>
+        <div class="upsell-item" data-price="120" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Treadmill</div><div class="upsell-note">+$120</div></div></div>
+        <div class="upsell-item" data-price="50" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">TV</div><div class="upsell-note">+$50</div></div></div>
+        <div class="upsell-item" data-price="150" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">WM Bag</div><div class="upsell-note">+$150</div></div></div>
+        <div class="upsell-item" data-price="500" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Piano</div><div class="upsell-note">+$500</div></div></div>
+      </div>
+      <div class="divider-label" style="margin-top:10px;">Specialty Items — note quantity</div>
+      <div class="upsell-grid">
+        <div class="upsell-item" data-price="5" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Paint Can (1 Gal)</div><div class="upsell-note">+$5 each</div></div></div>
+        <div class="upsell-item" data-price="15" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Paint Can (10 Gal)</div><div class="upsell-note">+$15 each</div></div></div>
+        <div class="upsell-item" data-price="10" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Small Tires</div><div class="upsell-note">+$10 each</div></div></div>
+        <div class="upsell-item" data-price="15" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Large Tires</div><div class="upsell-note">+$15 each</div></div></div>
+        <div class="upsell-item" data-price="150" onclick="toggleUpsellPrice(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Heavy Items 100+ lbs</div><div class="upsell-note">+$150 each</div></div></div>
+        <div class="upsell-item" id="j-scrap-toggle" onclick="toggleUpsellScrap(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Scrap Metal</div><div class="upsell-note">Fee by amount</div></div></div>
+        <div class="upsell-item" onclick="toggleUpsell(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Construction Debris</div><div class="upsell-note">Drywall, lumber</div></div></div>
+        <div class="upsell-item" id="j-hazard-toggle" onclick="toggleUpsellHazard(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Hazardous Materials</div><div class="upsell-note">⚠ Do NOT load</div></div></div>
+      </div>
+      <div class="scrap-note" id="j-scrap-note">Inform customer: scrap metal carries a one-time fee that ranges depending on the amount present. Note estimated amount below and confirm with Overseer.</div>
+      <div class="alert alert-stop" id="j-hazard-alert" style="display:none; margin-top:8px;"><span class="alert-icon">🛑</span>STOP — Do NOT load hazardous materials without Overseer authorization. Call before proceeding.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: VOLUME -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <div class="section-title">Volume Level & Pricing Track</div>
+    </div>
+    <div class="section-body">
+      <div class="alert alert-info"><span class="alert-icon">ℹ</span>Single items fold into the volume level. One price only.</div>
+      <div class="divider-label">Select Track</div>
+      <div class="track-row">
+        <div class="track-btn selected" id="jt-vol" onclick="selectTrack('junk','vol')">Volume</div>
+        <div class="track-btn" id="jt-bed" onclick="selectTrack('junk','bed')">Bed Load</div>
+      </div>
+
+      <div class="track-sub show" id="junk-vol-levels">
+        <div class="divider-label">Select Volume Level</div>
+        <div class="level-grid" id="j-vol-grid">
+          <div class="level-btn" onclick="selectLevel('junk',159,this)"><div class="lvl-name">Min</div><div class="lvl-price">$159</div></div>
+          <div class="level-btn" onclick="selectLevel('junk',239,this)"><div class="lvl-name">Lvl 2</div><div class="lvl-price">$239</div></div>
+          <div class="level-btn" onclick="selectLevel('junk',289,this)"><div class="lvl-name">Lvl 3</div><div class="lvl-price">$289</div></div>
+          <div class="level-btn" onclick="selectLevel('junk',339,this)"><div class="lvl-name">Lvl 4 ¼</div><div class="lvl-price">$339</div></div>
+          <div class="level-btn" onclick="selectLevel('junk',399,this)"><div class="lvl-name">Lvl 5</div><div class="lvl-price">$399</div></div>
+          <div class="level-btn" onclick="selectLevel('junk',459,this)"><div class="lvl-name">Lvl 6</div><div class="lvl-price">$459</div></div>
+          <div class="level-btn" onclick="selectLevel('junk',509,this)"><div class="lvl-name">Lvl 7 ½</div><div class="lvl-price">$509</div></div>
+          <div class="level-btn" onclick="selectLevel('junk',559,this)"><div class="lvl-name">Lvl 8</div><div class="lvl-price">$559</div></div>
+          <div class="level-btn" onclick="selectLevel('junk',609,this)"><div class="lvl-name">Lvl 9</div><div class="lvl-price">$609</div></div>
+          <div class="level-btn" onclick="selectLevel('junk',649,this)"><div class="lvl-name">Lvl 10 ¾</div><div class="lvl-price">$649</div></div>
+          <div class="level-btn" onclick="selectLevel('junk',679,this)"><div class="lvl-name">Lvl 11</div><div class="lvl-price">$679</div></div>
+          <div class="level-btn" onclick="selectLevel('junk',699,this)"><div class="lvl-name">Lvl 12 Full</div><div class="lvl-price">$699</div></div>
+        </div>
+      </div>
+
+      <div class="track-sub" id="junk-bed-levels">
+        <div class="divider-label">Select Bed Load Level</div>
+        <div class="alert alert-info" style="margin-bottom:8px;"><span class="alert-icon">ℹ</span>Bed Load pricing is volume-based. Heavy materials subject to weight-based disposal fees invoiced at actual cost.</div>
+        <div class="level-grid" style="grid-template-columns:repeat(2,1fr);">
+          <div class="level-btn" onclick="selectLevel('junk',239,this)"><div class="lvl-name">Min</div><div class="lvl-price">$239</div></div>
+          <div class="level-btn" onclick="selectLevel('junk',359,this)"><div class="lvl-name">Lvl 2 ¼</div><div class="lvl-price">$359</div></div>
+          <div class="level-btn" onclick="selectLevel('junk',599,this)"><div class="lvl-name">Lvl 3 ½</div><div class="lvl-price">$599</div></div>
+          <div class="level-btn" onclick="selectLevel('junk',799,this)"><div class="lvl-name">Lvl 4 ¾</div><div class="lvl-price">$799</div></div>
+          <div class="level-btn" onclick="selectLevel('junk',999,this)" style="grid-column:span 2;"><div class="lvl-name">Lvl 5 Full</div><div class="lvl-price">$999</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: ADD-ONS -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">4</div>
+      <div class="section-title">Add-On Conditions</div>
+    </div>
+    <div class="section-body">
+      <div class="addon-item" onclick="toggleAddon(this,99,'junk')">
+        <div class="addon-left"><div class="addon-check"></div><div><div class="addon-name">Capacity Overrun</div><div class="addon-sub">Load exceeds clean truck capacity — Overseer confirms post-job</div></div></div>
+        <div class="addon-price">+$99</div>
+      </div>
+      <div class="addon-item" onclick="toggleAddon(this,100,'junk')">
+        <div class="addon-left"><div class="addon-check"></div><div><div class="addon-name">Bedbug / Contaminated Mattress</div><div class="addon-sub">Wrap required + PPE required</div></div></div>
+        <div class="addon-price">+$100</div>
+      </div>
+      <div class="addon-item" onclick="toggleAddon(this,75,'junk')">
+        <div class="addon-left"><div class="addon-check"></div><div><div class="addon-name">Hazardous / Special Disposal</div><div class="addon-sub">Overseer must authorize first</div></div></div>
+        <div class="addon-price">+$75</div>
+      </div>
+      <div class="addon-item" onclick="toggleAddon(this,50,'junk')">
+        <div class="addon-left"><div class="addon-check"></div><div><div class="addon-name">Disassembly Required</div><div class="addon-sub">Items must be broken down on-site</div></div></div>
+        <div class="addon-price">+$50</div>
+      </div>
+
+      <div class="divider-label">Labor — Junk Only: First Hour Included, $35/Guy/Hr After</div>
+      <div class="alert alert-warn"><span class="alert-icon">⚠</span>Junk removal: first hour is included in the volume price. Add extra hours below only if job will exceed 1 hour. Inform customer before confirming.</div>
+      <div class="labor-row">
+        <div><div class="labor-label">Extra hours (over 1hr)</div><div class="labor-sub">$35/guy/hr after hour 1</div></div>
+        <div class="counter-row">
+          <div class="counter-btn" onclick="changeCounter('j-hours',-1)">−</div>
+          <div class="counter-val" id="j-hours">0</div>
+          <div class="counter-btn" onclick="changeCounter('j-hours',1)">+</div>
+        </div>
+      </div>
+      <div class="labor-row">
+        <div><div class="labor-label">Number of guys</div><div class="labor-sub">On-site crew count</div></div>
+        <div class="counter-row">
+          <div class="counter-btn" onclick="changeCounter('j-guys',-1)">−</div>
+          <div class="counter-val" id="j-guys">1</div>
+          <div class="counter-btn" onclick="changeCounter('j-guys',1)">+</div>
+        </div>
+      </div>
+      <div class="deposit-box" style="background:#f0f4fa; margin-top:8px;">
+        <div class="deposit-label" style="color:var(--ink3);">Labor Add-On</div>
+        <div class="deposit-val" style="color:var(--navy);" id="j-labor-total">$0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: CONFIRM -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">5</div>
+      <div class="section-title">Confirmation & Closeout</div>
+    </div>
+    <div class="section-body">
+      <div class="confirm-item">
+        <div><div class="confirm-label">All items accounted for?</div></div>
+        <div class="toggle-row">
+          <div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div>
+          <div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div>
+        </div>
+      </div>
+      <div class="confirm-item">
+        <div><div class="confirm-label">Customer confirmed scope?</div></div>
+        <div class="toggle-row">
+          <div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div>
+          <div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div>
+        </div>
+      </div>
+      <div class="confirm-item">
+        <div><div class="confirm-label">Customer confirmed price?</div></div>
+        <div class="toggle-row">
+          <div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div>
+          <div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div>
+        </div>
+      </div>
+      <div class="confirm-item">
+        <div><div class="confirm-label">Before photos taken?</div></div>
+        <div class="toggle-row">
+          <div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div>
+          <div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div>
+        </div>
+      </div>
+      <div class="confirm-item">
+        <div><div class="confirm-label">Bleed-over risk?</div><div class="confirm-sub">Overseer adds fee post-job if load exceeds capacity</div></div>
+        <div class="toggle-row">
+          <div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div>
+          <div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div>
+        </div>
+      </div>
+      <div class="confirm-item">
+        <div><div class="confirm-label">Estimate sent via Square?</div></div>
+        <div class="toggle-row">
+          <div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div>
+          <div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div>
+        </div>
+      </div>
+      <div class="deposit-box" style="margin-top:12px;">
+        <div><div class="deposit-label">Deposit Required</div><div style="font-size:10px;color:rgba(255,255,255,0.45);margin-top:2px;">$159 deposit confirms appointment — applied to final balance. 3.5% processing fee applies.</div></div>
+        <div class="deposit-val">$159</div>
+      </div>
+      <div class="divider-label" style="margin-top:12px;">Payment Method</div>
+      <div class="pay-row">
+        <div class="pay-btn" onclick="selectPay(this)">Square</div>
+        <div class="pay-btn" onclick="selectPay(this)">Card</div>
+        <div class="pay-btn" onclick="selectPay(this)">Check</div>
+        <div class="pay-btn" onclick="selectPay(this)">Cash</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== MOVING PANEL =================== -->
+<div id="panel-moving" class="panel">
+
+  <div class="header-card">
+    <div class="header-card-title">Moving</div>
+    <div class="header-card-sub">On-Site Estimate Card</div>
+    <div class="field-row">
+      <div class="field-group"><label>Date</label><input type="date"></div>
+      <div class="field-group"><label>Field Captain</label><input type="text" placeholder="Name"></div>
+    </div>
+    <div class="field-row single">
+      <div class="field-group"><label>Customer Name</label><input type="text" placeholder="Full name"></div>
+    </div>
+    <div class="field-row single">
+      <div class="field-group"><label>Pickup Address</label><input type="text" placeholder="From address"></div>
+    </div>
+    <div class="field-row single">
+      <div class="field-group"><label>Drop-Off Address</label><input type="text" placeholder="To address"></div>
+    </div>
+    <div class="field-row">
+      <div class="field-group"><label>Operator 1</label><input type="text" placeholder="Name"></div>
+      <div class="field-group"><label>Operator 2</label><input type="text" placeholder="Name"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section">
+    <div class="section-head"><div class="section-num">1</div><div class="section-title">Greet & Walk the Job</div></div>
+    <div class="section-body">
+      <div class="alert alert-info"><span class="alert-icon">ℹ</span>Walk ALL rooms at pickup AND drop-off. Note stairs — they add time to the clock.</div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Greeted customer and introduced BOAs</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Walked all rooms at pickup location</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Walked drop-off location (if accessible)</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Asked: "Is there anything else being moved today?"</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Noted stair count at pickup AND drop-off</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Confirmed elevator availability at both locations</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Confirmed parking access at both locations</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Asked about packing / unpacking needs</div></div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section">
+    <div class="section-head"><div class="section-num">2</div><div class="section-title">Upsell Checklist</div></div>
+    <div class="section-body">
+      <div class="upsell-grid">
+        <div class="upsell-item" onclick="toggleUpsell(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Packing Service</div><div class="upsell-note">+$35/hr per packer</div></div></div>
+        <div class="upsell-item" onclick="toggleUpsell(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Unpacking Service</div><div class="upsell-note">+$35/hr per unpacker</div></div></div>
+
+        <div class="upsell-item" onclick="toggleUpsell(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Long Carry (50ft+)</div><div class="upsell-note">Adds time to clock</div></div></div>
+        <div class="upsell-item" onclick="toggleUpsell(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Storage Unit Involved</div><div class="upsell-note">Adds time to clock</div></div></div>
+        <div class="upsell-item" onclick="toggleUpsell(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Specialty Items</div><div class="upsell-note">Piano, safe — covered by hrs</div></div></div>
+        <div class="upsell-item" onclick="toggleUpsell(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Extra Protection</div><div class="upsell-note">Beyond standard +$25</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section">
+    <div class="section-head"><div class="section-num">3</div><div class="section-title">Base Rate Build</div></div>
+    <div class="section-body">
+      <div class="divider-label">Select Home / Unit Size</div>
+      <div class="level-grid" style="grid-template-columns: repeat(2,1fr);">
+        <div class="level-btn" id="mb-studio" onclick="selectMoveBase('studio',179)"><div class="lvl-name">Studio / 1 Bed</div><div class="lvl-price">$179</div></div>
+        <div class="level-btn" id="mb-2bed" onclick="selectMoveBase('2bed',229)"><div class="lvl-name">2 Bed Apt</div><div class="lvl-price">$229</div></div>
+        <div class="level-btn" id="mb-23bed" onclick="selectMoveBase('23bed',339)"><div class="lvl-name">2–3 Bed Home</div><div class="lvl-price">$339</div></div>
+        <div class="level-btn" id="mb-34bed" onclick="selectMoveBase('34bed',449)"><div class="lvl-name">3–4 Bed House</div><div class="lvl-price">$449</div></div>
+        <div class="level-btn" id="mb-5plus" onclick="selectMoveBase('5plus',550)" style="grid-column:span 2;"><div class="lvl-name">5+ Bed</div><div class="lvl-price">$550</div></div>
+      </div>
+      <div class="alert alert-info" style="margin-top:8px;"><span class="alert-icon">ℹ</span>Base includes: 2 guys, 20ft box truck, first hour, and mileage within the set radius.</div>
+
+      <div class="alert alert-info" style="margin-top:8px;"><span class="alert-icon">ℹ</span>Labor: $150 per guy for the first hour. $35 per guy per hour after that. Base bedroom price above covers truck + first hour for standard crew.</div>
+      <div class="divider-label">Additional Hours (after first hour)</div>
+      <div class="labor-row">
+        <div><div class="labor-label">Extra hours on clock</div><div class="labor-sub">$35/guy/hr after hour 1</div></div>
+        <div class="counter-row">
+          <div class="counter-btn" onclick="changeCounter('m-hours',-1)">−</div>
+          <div class="counter-val" id="m-hours">0</div>
+          <div class="counter-btn" onclick="changeCounter('m-hours',1)">+</div>
+        </div>
+      </div>
+      <div class="labor-row">
+        <div><div class="labor-label">Number of movers</div><div class="labor-sub">On crew</div></div>
+        <div class="counter-row">
+          <div class="counter-btn" onclick="changeCounter('m-guys',-1)">−</div>
+          <div class="counter-val" id="m-guys">2</div>
+          <div class="counter-btn" onclick="changeCounter('m-guys',1)">+</div>
+        </div>
+      </div>
+
+      <div class="divider-label">Mileage (outside radius)</div>
+      <div class="track-row" style="margin-bottom:8px;">
+        <div class="track-btn selected" id="mday-wd" onclick="selectDay('wd')">Weekday $1.89/mi</div>
+        <div class="track-btn" id="mday-we" onclick="selectDay('we')">Weekend $2.19/mi</div>
+      </div>
+      <div class="labor-row">
+        <div><div class="labor-label">Miles over radius</div><div class="labor-sub">Enter 0 if within radius</div></div>
+        <input type="number" id="m-miles" value="0" min="0" oninput="calcMoving()">
+      </div>
+
+      <div class="divider-label">Packing / Unpacking Labor</div>
+      <div class="labor-row">
+        <div><div class="labor-label">Packing/unpacking hours</div><div class="labor-sub">$35/hr per person</div></div>
+        <div class="counter-row">
+          <div class="counter-btn" onclick="changeCounter('m-pack-hrs',-1)">−</div>
+          <div class="counter-val" id="m-pack-hrs">0</div>
+          <div class="counter-btn" onclick="changeCounter('m-pack-hrs',1)">+</div>
+        </div>
+      </div>
+      <div class="labor-row">
+        <div><div class="labor-label">Packing crew size</div></div>
+        <div class="counter-row">
+          <div class="counter-btn" onclick="changeCounter('m-packers',-1)">−</div>
+          <div class="counter-val" id="m-packers">1</div>
+          <div class="counter-btn" onclick="changeCounter('m-packers',1)">+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section">
+    <div class="section-head"><div class="section-num">4</div><div class="section-title">Add-On Conditions</div></div>
+    <div class="section-body">
+      <div class="addon-item" onclick="toggleAddon(this,25,'moving')">
+        <div class="addon-left"><div class="addon-check"></div><div><div class="addon-name">Extra Protection Materials</div><div class="addon-sub">Beyond standard blankets/wrap</div></div></div>
+        <div class="addon-price">+$25</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section">
+    <div class="section-head"><div class="section-num">5</div><div class="section-title">Confirmation & Closeout</div></div>
+    <div class="section-body">
+      <div class="confirm-item">
+        <div><div class="confirm-label">All items accounted for?</div></div>
+        <div class="toggle-row"><div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div><div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div></div>
+      </div>
+      <div class="confirm-item">
+        <div><div class="confirm-label">Customer confirmed scope?</div></div>
+        <div class="toggle-row"><div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div><div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div></div>
+      </div>
+      <div class="confirm-item">
+        <div><div class="confirm-label">Customer confirmed price?</div></div>
+        <div class="toggle-row"><div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div><div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div></div>
+      </div>
+      <div class="confirm-item">
+        <div><div class="confirm-label">Before photos taken?</div></div>
+        <div class="toggle-row"><div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div><div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div></div>
+      </div>
+      <div class="confirm-item">
+        <div><div class="confirm-label">Estimate sent via Square?</div></div>
+        <div class="toggle-row"><div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div><div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div></div>
+      </div>
+      <div class="deposit-box">
+        <div><div class="deposit-label">Deposit Required</div><div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px;">Collected at confirmation</div></div>
+        <div class="deposit-val" id="m-deposit">$0</div>
+      </div>
+      <div class="divider-label" style="margin-top:12px;">Payment Method</div>
+      <div class="pay-row">
+        <div class="pay-btn" onclick="selectPay(this)">Square</div>
+        <div class="pay-btn" onclick="selectPay(this)">Card</div>
+        <div class="pay-btn" onclick="selectPay(this)">Check</div>
+        <div class="pay-btn" onclick="selectPay(this)">Cash</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== DEMO PANEL =================== -->
+<div id="panel-demo" class="panel">
+
+  <div class="header-card">
+    <div class="header-card-title">Demo & Labor</div>
+    <div class="header-card-sub">On-Site Estimate Card</div>
+    <div class="field-row">
+      <div class="field-group"><label>Date</label><input type="date"></div>
+      <div class="field-group"><label>Field Captain</label><input type="text" placeholder="Name"></div>
+    </div>
+    <div class="field-row single">
+      <div class="field-group"><label>Customer Name</label><input type="text" placeholder="Full name"></div>
+    </div>
+    <div class="field-row single">
+      <div class="field-group"><label>Address</label><input type="text" placeholder="Service address"></div>
+    </div>
+    <div class="field-row single">
+      <div class="field-group"><label>Job Type</label>
+        <select>
+          <option value="">Select job type...</option>
+          <option>Light demolition</option>
+          <option>Heavy labor</option>
+          <option>Load-out labor</option>
+          <option>Disassembly only</option>
+          <option>Contractor support</option>
+          <option>Apartment turnover labor</option>
+          <option>Mixed demo + haul</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section">
+    <div class="section-head"><div class="section-num">1</div><div class="section-title">Greet & Walk the Job</div></div>
+    <div class="section-body">
+      <div class="alert alert-warn"><span class="alert-icon">⚠</span>DO NOT begin any demo work before scope is fully confirmed and deposit is collected.</div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Greeted customer and introduced BOAs</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Walked the full demo scope with customer</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Identified ALL areas being demoed</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Asked: "Is there anything else you need broken down or removed?"</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Checked for structural elements (permits required if yes)</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Identified debris type: drywall / wood / concrete / tile / mixed</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Noted truck access and parking for haul-away</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">Asked about timeline / urgency</div></div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section">
+    <div class="section-head"><div class="section-num">2</div><div class="section-title">Upsell Checklist</div></div>
+    <div class="section-body">
+      <div class="upsell-grid">
+        <div class="upsell-item" onclick="toggleUpsell(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Additional Areas</div><div class="upsell-note">Customer missed rooms?</div></div></div>
+        <div class="upsell-item" onclick="toggleUpsell(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Scrap Metal</div><div class="upsell-note">Note for scrap run</div></div></div>
+        <div class="upsell-item" onclick="toggleUpsell(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Appliances to Remove</div><div class="upsell-note">Add to junk card</div></div></div>
+        <div class="upsell-item" onclick="toggleUpsell(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Junk Removal</div><div class="upsell-note">Cross-sell junk card</div></div></div>
+        <div class="upsell-item" onclick="toggleUpsell(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Flooring Removal</div><div class="upsell-note">Note type</div></div></div>
+        <div class="upsell-item" onclick="toggleUpsell(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Cabinet Removal</div></div></div>
+        <div class="upsell-item" onclick="toggleUpsell(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Drywall Removal</div></div></div>
+        <div class="upsell-item" onclick="toggleUpsell(this)"><div class="upsell-dot"></div><div><div class="upsell-name">Exterior Demo</div><div class="upsell-note">Fence, shed, deck</div></div></div>
+      </div>
+      <div class="alert alert-stop" id="d-hazard-alert" style="display:none; margin-top:8px;"><span class="alert-icon">🛑</span>STOP — Hazardous materials detected. Do NOT proceed. Call Overseer immediately before quoting or starting work.</div>
+      <div class="addon-item" onclick="toggleHazardDemo(this)" style="margin-top:8px; padding:10px; background:var(--red-bg); border-radius:7px; border:1.5px solid #f5c1c1;">
+        <div class="addon-left"><div class="addon-check" id="d-hazard-check"></div><div><div class="addon-name" style="color:var(--red);">Hazardous Materials Visible</div><div class="addon-sub">Asbestos, lead — STOP if yes</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section">
+    <div class="section-head"><div class="section-num">3</div><div class="section-title">Labor Build</div></div>
+    <div class="section-body">
+      <div class="alert alert-info"><span class="alert-icon">ℹ</span>Demo labor: $150 per guy for the first hour, $35 per guy per hour after that. Labor and haul-away are always quoted separately.</div>
+      <div class="labor-row">
+        <div><div class="labor-label">Number of guys</div><div class="labor-sub">$150 first hr / $35 after per guy</div></div>
+        <div class="counter-row">
+          <div class="counter-btn" onclick="changeCounter('d-drivers',-1)">−</div>
+          <div class="counter-val" id="d-drivers">1</div>
+          <div class="counter-btn" onclick="changeCounter('d-drivers',1)">+</div>
+        </div>
+      </div>
+      <div class="labor-row">
+        <div><div class="labor-label">Estimated hours</div><div class="labor-sub">Hour 1 at $150/guy, then $35/guy/hr</div></div>
+        <div class="counter-row">
+          <div class="counter-btn" onclick="changeCounter('d-hours',-1)">−</div>
+          <div class="counter-val" id="d-hours">1</div>
+          <div class="counter-btn" onclick="changeCounter('d-hours',1)">+</div>
+        </div>
+      </div>
+      <div class="deposit-box" style="background:#f0f4fa; margin-top:8px;">
+        <div class="deposit-label" style="color:var(--ink3);">Labor Subtotal</div>
+        <div class="deposit-val" style="color:var(--navy);" id="d-labor-sub">$0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section">
+    <div class="section-head"><div class="section-num">4</div><div class="section-title">Haul-Away (Separate Quote)</div></div>
+    <div class="section-body">
+      <div class="confirm-item">
+        <div><div class="confirm-label">Customer wants haul-away?</div></div>
+        <div class="toggle-row">
+          <div class="toggle-btn yes" id="d-haul-yes" onclick="toggleHaulAway(true)">YES</div>
+          <div class="toggle-btn no" id="d-haul-no" onclick="toggleHaulAway(false)">NO</div>
+        </div>
+      </div>
+      <div id="d-haul-section" style="display:none; margin-top:10px;">
+        <div class="divider-label">Debris Type</div>
+        <div class="track-row">
+          <div class="track-btn selected" id="dh-standard" onclick="selectDebris('standard')">Standard Debris<br><span style="font-size:10px;opacity:0.7">Drywall, wood</span></div>
+          <div class="track-btn" id="dh-heavy" onclick="selectDebris('heavy')">Heavy Debris<br><span style="font-size:10px;opacity:0.7">Concrete, brick, tile</span></div>
+        </div>
+        <div id="dh-standard-sec" class="track-sub show">
+          <div class="divider-label">Volume Level (Junk Track)</div>
+          <div class="level-grid">
+            <div class="level-btn" onclick="selectLevel('demo',159,this)"><div class="lvl-name">Min</div><div class="lvl-price">$159</div></div>
+            <div class="level-btn" onclick="selectLevel('demo',239,this)"><div class="lvl-name">Lvl 2</div><div class="lvl-price">$239</div></div>
+            <div class="level-btn" onclick="selectLevel('demo',289,this)"><div class="lvl-name">Lvl 3</div><div class="lvl-price">$289</div></div>
+            <div class="level-btn" onclick="selectLevel('demo',339,this)"><div class="lvl-name">Lvl 4</div><div class="lvl-price">$339</div></div>
+            <div class="level-btn" onclick="selectLevel('demo',399,this)"><div class="lvl-name">Lvl 5</div><div class="lvl-price">$399</div></div>
+            <div class="level-btn" onclick="selectLevel('demo',459,this)"><div class="lvl-name">Lvl 6</div><div class="lvl-price">$459</div></div>
+            <div class="level-btn" onclick="selectLevel('demo',509,this)"><div class="lvl-name">Lvl 7</div><div class="lvl-price">$509</div></div>
+            <div class="level-btn" onclick="selectLevel('demo',699,this)"><div class="lvl-name">Full</div><div class="lvl-price">$699</div></div>
+          </div>
+        </div>
+        <div id="dh-heavy-sec" class="track-sub">
+          <div class="divider-label">Severity</div>
+          <div class="track-row">
+            <div class="track-btn" id="dhh-mod" onclick="selectHeavySeverity('mod')">Moderate<br><span style="font-size:10px;opacity:0.7">Bed Load pricing</span></div>
+            <div class="track-btn" id="dhh-sev" onclick="selectHeavySeverity('sev')">Severe<br><span style="font-size:10px;opacity:0.7">Invoice — Overseer approval</span></div>
+          </div>
+          <div id="dhh-mod-levels" class="track-sub">
+            <div class="divider-label">Bed Load Level</div>
+            <div class="level-grid">
+              <div class="level-btn" onclick="selectLevel('demo',359,this)"><div class="lvl-name">Lvl 2</div><div class="lvl-price">$359</div></div>
+              <div class="level-btn" onclick="selectLevel('demo',399,this)"><div class="lvl-name">Lvl 3</div><div class="lvl-price">$399</div></div>
+              <div class="level-btn" onclick="selectLevel('demo',469,this)"><div class="lvl-name">Lvl 4</div><div class="lvl-price">$469</div></div>
+              <div class="level-btn" onclick="selectLevel('demo',549,this)"><div class="lvl-name">Lvl 5</div><div class="lvl-price">$549</div></div>
+              <div class="level-btn" onclick="selectLevel('demo',609,this)"><div class="lvl-name">Lvl 6</div><div class="lvl-price">$609</div></div>
+              <div class="level-btn" onclick="selectLevel('demo',749,this)"><div class="lvl-name">Full</div><div class="lvl-price">$749</div></div>
+            </div>
+          </div>
+          <div id="dhh-sev-note" class="track-sub">
+            <div class="alert alert-stop"><span class="alert-icon">📋</span>Severe heavy debris requires Overseer approval before quoting. Call Overseer — do NOT give customer a number yet.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section">
+    <div class="section-head"><div class="section-num">5</div><div class="section-title">Confirmation & Closeout</div></div>
+    <div class="section-body">
+      <div class="confirm-item">
+        <div><div class="confirm-label">Structural demo?</div><div class="confirm-sub">If yes — permits are customer's responsibility. Confirm before starting.</div></div>
+        <div class="toggle-row"><div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div><div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div></div>
+      </div>
+      <div class="confirm-item">
+        <div><div class="confirm-label">Hazardous materials cleared?</div><div class="confirm-sub">If No — STOP. Call Overseer.</div></div>
+        <div class="toggle-row"><div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div><div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div></div>
+      </div>
+      <div class="confirm-item">
+        <div><div class="confirm-label">Full scope confirmed with customer?</div></div>
+        <div class="toggle-row"><div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div><div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div></div>
+      </div>
+      <div class="confirm-item">
+        <div><div class="confirm-label">Customer confirmed labor price?</div></div>
+        <div class="toggle-row"><div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div><div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div></div>
+      </div>
+      <div class="confirm-item">
+        <div><div class="confirm-label">Customer confirmed haul-away price?</div></div>
+        <div class="toggle-row"><div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div><div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div></div>
+      </div>
+      <div class="confirm-item">
+        <div><div class="confirm-label">Before photos of full demo area taken?</div></div>
+        <div class="toggle-row"><div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div><div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div></div>
+      </div>
+      <div class="confirm-item">
+        <div><div class="confirm-label">Estimate sent via Square?</div></div>
+        <div class="toggle-row"><div class="toggle-btn yes" onclick="toggleYN(this,'yes')">YES</div><div class="toggle-btn no" onclick="toggleYN(this,'no')">NO</div></div>
+      </div>
+      <div class="deposit-box">
+        <div><div class="deposit-label">Deposit Required</div><div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px;">Required before ANY demo begins</div></div>
+        <div class="deposit-val" id="d-deposit">$0</div>
+      </div>
+      <div class="divider-label" style="margin-top:12px;">Payment Method</div>
+      <div class="pay-row">
+        <div class="pay-btn" onclick="selectPay(this)">Square</div>
+        <div class="pay-btn" onclick="selectPay(this)">Card</div>
+        <div class="pay-btn" onclick="selectPay(this)">Check</div>
+        <div class="pay-btn" onclick="selectPay(this)">Cash</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOTAL FOOTER -->
+<div class="total-footer" style="flex-direction:column; gap:8px; align-items:stretch;">
+  <div style="display:flex; align-items:center; justify-content:space-between;">
+    <div class="total-left">
+      <div class="total-label">Estimate Total</div>
+      <div class="total-amount" id="grand-total">$0</div>
+      <div class="total-breakdown" id="total-breakdown">Select a service level to begin</div>
+    </div>
+  </div>
+  <div style="display:flex; gap:8px; align-items:center;">
+    <input type="email" id="estimate-email" placeholder="Customer email address" style="flex:1; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.20); border-radius:8px; padding:10px 12px; color:#fff; font-size:13px; outline:none;">
+    <button class="send-btn" onclick="sendEstimateEmail()" style="flex-shrink:0;">Send Estimate ↗</button>
+  </div>
+  <div id="email-status" style="font-size:11px; color:var(--gold2); text-align:center; min-height:14px;"></div>
+</div>
+
+<script>
+  var state = {
+    junk: { base: 0, addons: 0, labor: 0, hours: 0, guys: 1 },
+    moving: { base: 0, addons: 0, mileageRate: 1.89, extraHrs: 0, guys: 2, miles: 0, packHrs: 0, packers: 1 },
+    demo: { laborBase: 0, haulBase: 0, addons: 0, drivers: 1, laborers: 1, hours: 1, wantsHaul: false }
+  };
+  var activeTab = 'junk';
+
+  function switchTab(tab, el) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + tab).classList.add('active');
+    el.classList.add('active');
+    activeTab = tab;
+    updateTotal();
+  }
+
+  function toggleCheck(el) {
+    var box = el.querySelector('.check-box');
+    var label = el.querySelector('.check-label');
+    box.classList.toggle('checked');
+    label.classList.toggle('checked');
+  }
+
+  function toggleUpsell(el) { el.classList.toggle('selected'); }
+
+  function toggleUpsellPrice(el) {
+    el.classList.toggle('selected');
+    var price = parseInt(el.getAttribute('data-price')) || 0;
+    state.junk.addons += el.classList.contains('selected') ? price : -price;
+    updateTotal();
+  }
+
+  function toggleUpsellScrap(el) {
+    el.classList.toggle('selected');
+    document.getElementById('j-scrap-note').classList.toggle('show', el.classList.contains('selected'));
+  }
+
+  function toggleUpsellHazard(el) {
+    el.classList.toggle('selected');
+    document.getElementById('j-hazard-alert').style.display = el.classList.contains('selected') ? 'flex' : 'none';
+  }
+
+  function selectTrack(card, track) {
+    ['vol','bed'].forEach(t => {
+      document.getElementById('jt-' + t).classList.remove('selected');
+      document.getElementById('junk-' + t + '-levels').classList.remove('show');
+    });
+    document.getElementById('jt-' + track).classList.add('selected');
+    document.getElementById('junk-' + track + '-levels').classList.add('show');
+    state.junk.base = 0;
+    updateTotal();
+  }
+
+  function selectLevel(card, price, el) {
+    var grid = el.closest('.level-grid');
+    grid.querySelectorAll('.level-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    if (card === 'junk') { state.junk.base = price; calcJunk(); }
+    else if (card === 'demo') { state.demo.haulBase = price; calcDemo(); }
+  }
+
+  function toggleAddon(el, amount, card) {
+    var check = el.querySelector('.addon-check');
+    var priceEl = el.querySelector('.addon-price');
+    check.classList.toggle('on');
+    var on = check.classList.contains('on');
+    priceEl.classList.toggle('active', on);
+    if (card === 'junk') { state.junk.addons += on ? amount : -amount; calcJunk(); }
+    else if (card === 'moving') { state.moving.addons += on ? amount : -amount; calcMoving(); }
+  }
+
+  function changeCounter(id, delta) {
+    var el = document.getElementById(id);
+    var val = parseInt(el.textContent) + delta;
+    var min = id.includes('guys') || id.includes('drivers') || id.includes('laborers') || id.includes('packers') ? 1 : 0;
+    val = Math.max(min, val);
+    el.textContent = val;
+    if (id === 'j-hours' || id === 'j-guys') { state.junk.hours = parseInt(document.getElementById('j-hours').textContent); state.junk.guys = parseInt(document.getElementById('j-guys').textContent); calcJunk(); }
+    if (id === 'm-hours' || id === 'm-guys') { state.moving.extraHrs = parseInt(document.getElementById('m-hours').textContent); state.moving.guys = parseInt(document.getElementById('m-guys').textContent); calcMoving(); }
+    if (id === 'm-pack-hrs' || id === 'm-packers') { state.moving.packHrs = parseInt(document.getElementById('m-pack-hrs').textContent); state.moving.packers = parseInt(document.getElementById('m-packers').textContent); calcMoving(); }
+    if (id === 'd-drivers' || id === 'd-hours') {
+      state.demo.drivers = parseInt(document.getElementById('d-drivers').textContent);
+      state.demo.hours = parseInt(document.getElementById('d-hours').textContent);
+      calcDemo();
+    }
+  }
+
+  function calcJunk() {
+    var labor = state.junk.hours * state.junk.guys * 35;
+    document.getElementById('j-labor-total').textContent = '$' + labor;
+    state.junk.labor = labor;
+    updateTotal();
+  }
+
+  function selectMoveBase(type, price) {
+    ['studio','2bed','23bed','34bed','5plus'].forEach(function(t) {
+      var el = document.getElementById('mb-' + t);
+      if (el) el.classList.remove('selected');
+    });
+    var target = document.getElementById('mb-' + type);
+    if (target) target.classList.add('selected');
+    state.moving.base = price;
+    calcMoving();
+  }
+
+  function selectDay(day) {
+    document.getElementById('mday-wd').classList.remove('selected');
+    document.getElementById('mday-we').classList.remove('selected');
+    document.getElementById('mday-' + day).classList.add('selected');
+    state.moving.mileageRate = day === 'wd' ? 1.89 : 2.19;
+    calcMoving();
+  }
+
+  function calcMoving() {
+    state.moving.miles = parseFloat(document.getElementById('m-miles').value) || 0;
+    var extraLbr = state.moving.extraHrs * state.moving.guys * 35;
+    var mileage = state.moving.miles * state.moving.mileageRate;
+    var packing = state.moving.packHrs * state.moving.packers * 35;
+    var total = state.moving.base + extraLbr + mileage + packing + state.moving.addons;
+    var deposit = Math.round(total * 0.25);
+    document.getElementById('m-deposit').textContent = '$' + deposit;
+    updateTotal();
+  }
+
+  function calcDemo() {
+    var guys = state.demo.drivers;
+    var hrs = state.demo.hours;
+    var labor = hrs <= 1
+      ? guys * 150
+      : guys * 150 + guys * (hrs - 1) * 35;
+    state.demo.laborBase = labor;
+    document.getElementById('d-labor-sub').textContent = '$' + labor;
+    var total = labor + state.demo.haulBase;
+    var deposit = Math.round(total * 0.25);
+    document.getElementById('d-deposit').textContent = '$' + deposit;
+    updateTotal();
+  }
+
+  function selectDebris(type) {
+    document.getElementById('dh-standard').classList.remove('selected');
+    document.getElementById('dh-heavy').classList.remove('selected');
+    document.getElementById('dh-' + type).classList.add('selected');
+    document.getElementById('dh-standard-sec').classList.toggle('show', type === 'standard');
+    document.getElementById('dh-heavy-sec').classList.toggle('show', type === 'heavy');
+    state.demo.haulBase = 0;
+    calcDemo();
+  }
+
+  function selectHeavySeverity(sev) {
+    document.getElementById('dhh-mod').classList.remove('selected');
+    document.getElementById('dhh-sev').classList.remove('selected');
+    document.getElementById('dhh-' + sev).classList.add('selected');
+    document.getElementById('dhh-mod-levels').classList.toggle('show', sev === 'mod');
+    document.getElementById('dhh-sev-note').classList.toggle('show', sev === 'sev');
+    if (sev === 'sev') { state.demo.haulBase = 0; calcDemo(); }
+  }
+
+  function toggleHaulAway(yes) {
+    document.getElementById('d-haul-yes').classList.toggle('on', yes);
+    document.getElementById('d-haul-no').classList.toggle('on', !yes);
+    document.getElementById('d-haul-section').style.display = yes ? 'block' : 'none';
+    state.demo.wantsHaul = yes;
+    if (!yes) { state.demo.haulBase = 0; calcDemo(); }
+  }
+
+  function toggleHazardDemo(el) {
+    var check = document.getElementById('d-hazard-check');
+    check.classList.toggle('on');
+    document.getElementById('d-hazard-alert').style.display = check.classList.contains('on') ? 'flex' : 'none';
+  }
+
+  function toggleYN(el, type) {
+    var row = el.closest('.toggle-row');
+    row.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('on'));
+    el.classList.add('on');
+  }
+
+  function selectPay(el) {
+    var row = el.closest('.pay-row');
+    row.querySelectorAll('.pay-btn').forEach(b => b.classList.remove('on'));
+    el.classList.add('on');
+  }
+
+  function updateTotal() {
+    var total = 0;
+    var breakdown = '';
+    if (activeTab === 'junk') {
+      total = state.junk.base + state.junk.addons + state.junk.labor;
+      var parts = [];
+      if (state.junk.base) parts.push('Base $' + state.junk.base);
+      if (state.junk.addons) parts.push('Add-ons $' + state.junk.addons);
+      if (state.junk.labor) parts.push('Labor $' + state.junk.labor);
+      breakdown = parts.length ? parts.join(' + ') : 'Select volume level to begin';
+    } else if (activeTab === 'moving') {
+      var ml = state.moving.miles * state.moving.mileageRate;
+      var el2 = state.moving.extraHrs * state.moving.guys * 35;
+      var pk = state.moving.packHrs * state.moving.packers * 35;
+      total = state.moving.base + el2 + ml + pk + state.moving.addons;
+      var parts = [];
+      if (state.moving.base) parts.push('Base $' + state.moving.base);
+      if (el2) parts.push('Extra hrs $' + el2);
+      if (ml) parts.push('Mileage $' + Math.round(ml));
+      if (pk) parts.push('Packing $' + pk);
+      if (state.moving.addons) parts.push('Add-ons $' + state.moving.addons);
+      breakdown = parts.length ? parts.join(' + ') : 'Select base rate to begin';
+    } else if (activeTab === 'demo') {
+      total = state.demo.laborBase + state.demo.haulBase;
+      var parts = [];
+      if (state.demo.laborBase) parts.push('Labor $' + state.demo.laborBase);
+      if (state.demo.haulBase) parts.push('Haul $' + state.demo.haulBase);
+      breakdown = parts.length ? parts.join(' + ') : 'Build labor hours to begin';
+    }
+    document.getElementById('grand-total').textContent = '$' + Math.round(total);
+    document.getElementById('total-breakdown').textContent = breakdown;
+  }
+
+  function sendEstimateEmail() {
+    var email = document.getElementById('estimate-email').value.trim();
+    var total = document.getElementById('grand-total').textContent;
+    var breakdown = document.getElementById('total-breakdown').textContent;
+    var status = document.getElementById('email-status');
+    if (!email || !email.includes('@')) {
+      status.style.color = '#f09595';
+      status.textContent = 'Enter a valid customer email address first.';
+      return;
+    }
+    if (total === '$0') {
+      status.style.color = '#f09595';
+      status.textContent = 'Build the estimate before sending.';
+      return;
+    }
+    var tabLabels = { junk: 'Junk Removal', moving: 'Moving', demo: 'Demo & Labor' };
+    var service = tabLabels[activeTab] || activeTab;
+    var subject = encodeURIComponent('BOAs Dump & Haul — ' + service + ' Estimate: ' + total);
+    var body = encodeURIComponent(
+      'Hi,\n\nThank you for choosing BOAs Dump & Haul!\n\n' +
+      'Here is your estimate summary:\n\n' +
+      'Service: ' + service + '\n' +
+      'Estimate Total: ' + total + '\n' +
+      'Breakdown: ' + breakdown + '\n\n' +
+      'This estimate is based on the scope reviewed on-site today. Final price is confirmed before any work begins.\n\n' +
+      'To confirm your booking or ask any questions, reply to this email or call/text us directly.\n\n' +
+      'BOAs Dump & Haul\n' +
+      'Fast. Reliable. Affordable.\n' +
+      'www.boasjunkremoval.com'
+    );
+    window.location.href = 'mailto:' + email + '?subject=' + subject + '&body=' + body;
+    status.style.color = 'var(--gold2)';
+    status.textContent = 'Opening email for ' + email + '...';
+  }
+
+  updateTotal();
+</script>
+</body>
+</html>
